@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERRY NIXMAS🎄</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff5dc;font-family:'VT323',monospace;text-align:center;overflow-x:hidden;
+background:linear-gradient(#0b1220,#16263a 60%,#24394b)}
+header{padding:30px 15px 5px}
+h1{font-family:'Press Start 2P',monospace;color:#f5c66b;font-size:clamp(22px,6vw,38px);text-shadow:4px 4px #792f36}
+.subtitle{font-size:26px;color:#b8d8d0;margin:6px}
+.subtitle:last-of-type::after{content:" _";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.flake{position:fixed;top:-10px;width:6px;height:6px;background:#fff;opacity:.8;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+.scene{position:relative;width:min(92%,560px);margin:30px auto 0;padding-top:120px}
+.roof,.chimney,.smoke{pointer-events:none}
+.roof{position:absolute;top:0;left:-4%;width:108%;height:150px;z-index:2;
+background:linear-gradient(#f5ead5 0 20%,transparent 20%),repeating-linear-gradient(#b4423f 0 14px,#8e2f33 14px 18px);
+clip-path:polygon(56% 0,56% 16%,66% 16%,66% 33%,76% 33%,76% 50%,86% 50%,86% 66%,96% 66%,96% 83%,100% 83%,100% 100%,0 100%,0 83%,4% 83%,4% 66%,14% 66%,14% 50%,24% 50%,24% 33%,34% 33%,34% 16%,44% 16%,44% 0)}
+.chimney{position:absolute;top:62px;right:16%;width:38px;height:70px;z-index:1;background:repeating-linear-gradient(#8a4a46 0 10px,#5b2b33 10px 12px);border:4px solid #302333;border-bottom:0}
+.chimney::before{content:"";position:absolute;top:-14px;left:-8px;width:46px;height:10px;background:#f5ead5;border:4px solid #302333}
+.smoke{position:absolute;top:30px;right:calc(16% + 10px);width:14px;height:14px;background:#cfd8de;z-index:0;animation:up 3s steps(6) infinite}
+.smoke.s2{animation-delay:1.5s;right:calc(16% + 18px)}
+@keyframes up{from{transform:translateY(40px);opacity:.9}to{transform:translateY(-35px) scale(1.8);opacity:0}}
+.house{position:relative;z-index:1;margin-top:-6px;padding:30px 18px 0;border:8px solid #302333;
+background:repeating-linear-gradient(#7a3b3f 0 18px,#5b2b33 18px 20px);box-shadow:10px 10px 0 #0006}
+.windows{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.window{aspect-ratio:1;position:relative;border:4px solid #302333;background:#f5c66b;color:#542c3a;font-family:'Press Start 2P',monospace;
+font-size:clamp(11px,3vw,17px);cursor:pointer;box-shadow:inset 0 0 0 4px #c98a45,0 0 10px #f5c66b88;padding:0}
+.window::before,.window::after{content:"";position:absolute;background:#302333;pointer-events:none}
+.window::before{left:calc(50% - 2px);top:0;width:4px;height:100%}
+.window::after{top:calc(50% - 2px);left:0;height:4px;width:100%}
+.window span{position:relative;z-index:2;background:#f5c66b;padding:3px 2px}
+.window:hover:not(:disabled){transform:translateY(-3px);background:#fff1b8}
+.window.locked{background:#1d2b3a;color:#6b7f8c;box-shadow:inset 0 0 0 4px #121c27}
+.window.locked span{background:#1d2b3a}
+.window:disabled{background:#1d2b3a;color:#6b7f8c;cursor:not-allowed;box-shadow:inset 0 0 0 4px #121c27}
+.window:disabled span{background:#1d2b3a}
+.window.completed{background:#a7c99d;box-shadow:inset 0 0 0 4px #6e9b89,0 0 14px #a7c99d}
+.window.completed span{background:#a7c99d}
+.door{width:96px;height:120px;margin:26px auto 0;position:relative;background:#452a36;border:6px solid #302333;border-bottom:0;
+clip-path:polygon(0 12%,12% 12%,12% 0,88% 0,88% 12%,100% 12%,100% 100%,0 100%);display:flex;justify-content:center;align-items:center;font-size:36px}
+.door::after{content:"";position:absolute;right:14px;top:60%;width:8px;height:8px;background:#f5c66b}
+.ground{height:26px;background:repeating-linear-gradient(90deg,#fff 0 24px,#dfe9ee 24px 48px);border:6px solid #302333;border-top:0;margin:0 -14px;position:relative;z-index:1}
+.tree{position:absolute;bottom:0;width:70px;height:120px;z-index:3;
+background:linear-gradient(#f5ead5 0 10%,transparent 10%),linear-gradient(#2f6b4f,#1d4a38);
+clip-path:polygon(40% 0,60% 0,60% 20%,75% 20%,75% 40%,90% 40%,90% 60%,100% 60%,100% 85%,58% 85%,58% 100%,42% 100%,42% 85%,0 85%,0 60%,10% 60%,10% 40%,25% 40%,25% 20%,40% 20%)}
+.tree.l{left:-60px}.tree.r{right:-60px}
+.info{font-size:26px;margin:28px 10px;color:#b8d8d0;position:relative;z-index:2}
+#progress{color:#f5c66b}
+footer{font-size:22px;padding:15px 15px 30px;color:#aabac5;position:relative;z-index:2}
+.intro{max-width:520px;margin:18px auto 0;padding:14px 18px;font-size:24px;line-height:1.35;text-align:left;
+color:#fff5dc;background:#182a37;border:4px solid #f5c66b;box-shadow:6px 6px 0 #000}
+
+.villain{position:absolute;bottom:24px;z-index:4;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
+.villain.l{left:12px}
+.villain.r{right:12px;flex-direction:row-reverse}
+.villain .v{width:58px;animation:hop 1s steps(1) infinite}
+.villain.r .v{animation-delay:.5s;scale:-1 1}
+.villain .bomb{width:26px}
+.spark{animation:blink .5s steps(1) infinite}
+@keyframes hop{50%{transform:translateY(-5px)}}
+@media(max-width:600px){.villain .v{width:44px}.villain .bomb{width:20px}}
+
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;justify-content:center;align-items:center;padding:20px}
+.modal-content{background:#182a37;border:6px solid #f5c66b;box-shadow:8px 8px 0 #000;padding:26px;width:min(100%,480px);max-height:92vh;overflow:auto}
+.modal-content h2{color:#f5c66b;font-family:'Press Start 2P',monospace;font-size:14px;line-height:1.8}
+#challenge{font-size:27px;line-height:1.35;word-break:break-word}
+#answer{width:100%;padding:12px;font-family:'VT323',monospace;font-size:25px;margin:12px 0;background:#0d1720;color:#fff;border:3px solid #6e9b89;border-radius:0}
+.action{background:#d5a951;border:0;padding:12px 18px;font-family:'Press Start 2P',monospace;font-size:11px;cursor:pointer;color:#302333;margin:5px;box-shadow:4px 4px 0 #6b4a1f}
+.action:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #6b4a1f}
+#feedback{font-size:24px;min-height:30px;color:#a7c99d}
+@media(max-width:600px){.windows{grid-template-columns:repeat(3,1fr);gap:10px}.tree{display:none}.scene{padding-top:100px}.roof{height:120px}.chimney{top:48px}}
+@media(max-width:340px){.windows{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎄MERRY NIXMAS🎄</h1>
+  <p class="subtitle">A very Linux Christmas :)</p>
+  <p class="subtitle"> December 2026</p>
+  <div class="intro">
+    ¡¡¡Hola, Donato!!!. No te lo vas a creer 💔. Como este es mi último mes antes de irme a Suecia, quería hacerte algo que nos sirviera como excusa para pasar muchísimo tiempo juntitos, así que te había preparado un calendario de 
+    adviento hecho a mano con chuches, detallitos, ideas de citas y demás. Ya lo tenía todo preparado, pero los pequeños muchachos vinieron, me robaron 
+    los regalitos y pusieron bombas dentro de cada uno. 
+
+    Gracias a que soy la mejor informática del mundo, conseguí descubrir
+    cómo desactivar las bombas: ¡los pequeños muchachos hicieron un acertijo
+    para cada una!. Intenté resolverlos yo, pero no tengo los conocimientos 
+    necesarios.
+
+    Creo que cada día de diciembre se abre una ventana de la casita con un reto 
+    de terminal, vim, nix, redes... Si resuelves el acertijo, se encenderá la 
+    luz de la ventana y podrás abrir el regalo correspondiente a ese día. Puedes 
+    intentarlo las veces que quieras (y las respuestas no distinguen mayúsculas). 
+    Cuando consigas las 24 luces, te espera una sorpresa de fresa. Suerte, te quiero.❤️
+  </div>
+</header>
+<main>
+  <div class="scene">
+    <div class="smoke"></div><div class="smoke s2"></div><div class="chimney"></div>
+    <div class="roof"></div>
+    <div class="house">
+      <div class="windows" id="windows"></div>
+      <div class="door">🎁</div>
+    </div>
+    <div class="ground"></div>
+    <div class="tree l"></div><div class="tree r"></div>
+    <div class="villain l"></div><div class="villain r"></div>
+  </div>
+  <p class="info">Nixmas missions completed: <span id="progress">0 / 24</span></p>
+</main>
+<footer>
+  <p>Made with ♥ and a huge little help from pequeños muchachos, ChatGpt and Claude :D </p>
+  <p>donato@christmas:~$ waiting for Santa...</p>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="day-title">DAY 01</h2>
+    <p id="challenge"></p>
+    <input id="answer" placeholder="Type your answer..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <br>
+    <button class="action" onclick="checkAnswer()">SUBMIT</button>
+    <button class="action" onclick="closeModal()">CLOSE</button>
+    <p id="feedback"></p>
+  </div>
+</div>
+
+<script>
+
+const TEST_MODE = false;
+
+
+const FINAL_MESSAGE = "ACCESS GRANTED. ¡Feliz Navidad, mi amor! ❤️ Espero que te haya gustado. Ya solo tienes que esperar por Papá Noel, te quiero.";
+
+
+const challenges = [
+{t:"El amor es como un árbol, si lo riegas, crece",q:"Decodifica en dos capas: NGU2OTc4NGY1Mw==  (Bueno, A ver Si lo Entiendes, con un 6 y un 4, el resultado son bytes Hexa-gerados.) ¿Qué sistema operativo sale?",a:["nixos"]},
+{t:"Eres la luz de mis días",q:"En nvim, modo normal, si tienes el cursor en la 'f' de «foo bar baz». ¿Qué secuencia de teclas cambia las DOS palabras siguientes (foo bar) y te deja en modo insertar?",a:["c2w","2cw"]},
+{t:"Deberías envolverte, porque eres mi mayor regalo",q:"Creas un directorio con modo base 777 y umask 027. Después haces chmod g+w y chmod o+x. ¿Qué permisos octales tiene al final?",a:["771"]},
+{t:"Lighweight, baby",q:"Hiciste git reset --hard y perdiste un commit. ¿Qué comando lista los movimientos de HEAD para recuperarlo?",a:["git reflog","reflog"]},
+{t:"Nuestro amor es eterno, está congelado",q:"¿Qué imprime este comando?  echo nixmas | tr 'a-z' 'b-za'",a:["ojynbt"]},
+{t:"Now that it's raining more than ever...",q:"En el lenguaje Nix, ¿cuánto vale?  let a = 2; b = 3; in a * b + builtins.length [ 1 2 3 ]",a:["9"]},
+{t:"I'm talking big (snow)balls",q:"En bash, ¿qué imprime?  echo $((0x1F ^ 0x0F))   (respuesta en decimal)",a:["16"]},
+{t:"You are a cutie and I'm a cookie",q:"Una red con máscara /26: ¿cuántos hosts utilizables tiene?",a:["62"]},
+{t:"DtmF",q:"En bash, ¿qué imprime?  echo $(( (1<<10) - 1 ))",a:["1023"]},
+{t:"Nada como Ronaldinho en el 92",q:"¿Qué imprime?  x=nixmas; echo \"${x:1:3}\"",a:["ixm"]},
+{t:"Las que te cuelgan",q:"Haces chmod 4755 a un archivo regular. ¿Qué cadena de permisos muestra ls -l (los 10 caracteres)?",a:["-rwsr-xr-x"]},
+{t:"Todo ratoncito...",q:"Un proceso muere por SIGKILL. Su padre en bash lee $?. ¿Qué valor ve?",a:["137"]},
+{t:"...necesita a su ratita",q:"¿Qué tipo de registro DNS asocia un nombre con una dirección IPv6?",a:["aaaa"]},
+{t:"Papa Noel is coming",q:"Quieres actualizar SOLO la entrada nixpkgs de tu flake.lock. ¿Qué comando usas? (sintaxis moderna de nix)",a:["nix flake update nixpkgs","nix flake lock --update-input nixpkgs","nix flake update --update-input nixpkgs"]},
+{t:"Un bastón de caramelo no es nada sin una funda",q:"¿Qué imprime?  printf 'a 4\\nb 5\\nc 9\\n' | awk '{s+=$2} END{print s}'",a:["18"]},
+{t:"Aida, es que es el único activo que no pierde valor mimimi",q:"¿Qué subcomando de git encuentra el commit que introdujo un bug dividiendo el historial por la mitad una y otra vez?",a:["git bisect","bisect"]},
+{t:"My sweet, sweet baby",q:"Este clásico  :(){ :|:& };:  tiene nombre propio en dos palabras (en inglés). ¿Cuál? (¡No lo ejecutes!)",a:["fork bomb","forkbomb"]},
+{t:"Me la chupa, me la refanfinfla, me la turbo...",q:"¿Qué comando muestra los logs de la unidad sshd desde el último arranque? (usa journalctl con -u y -b)",a:["journalctl -u sshd -b","journalctl -b -u sshd","journalctl -u sshd.service -b","journalctl -b -u sshd.service"]},
+{t:"Vaaale, no te voy a sacar los puntos negros, pero...",q:"¿Qué archivo de /proc contiene los parámetros con los que arrancó el kernel? (ruta completa)",a:["/proc/cmdline"]},
+{t:"Cold feet, Santa?",q:"Grabaste una macro en el registro q. ¿Qué escribes en modo normal para ejecutarla 5 veces seguidas?",a:["5@q"]},
+{t:"Me la pela",q:"¿Cómo se llama el operador <<< de bash? (dos palabras en inglés)",a:["here string","herestring","here-string"]},
+{t:"Por favor, no las toques todavía",q:"Decodifica en ROT13:  Avkznf",a:["nixmas"]},
+{t:"Hoy ya puedes",q:"En nixpkgs, ¿qué función de stdenv se usa para construir un paquete? Escribe stdenv. y su nombre exacto.",a:["stdenv.mkderivation","mkderivation"]},
+{t:"You are my superstar",q:"Has superado todas las pruebas, ratón. Para ejecutar el último comando navideño, escribe exactamente: sudo unwrap-gift",a:["sudo unwrap-gift"]}
+];
+
+let currentDay = 0, completed = [];
+try { completed = JSON.parse(localStorage.getItem("nixmas-completed") || "[]"); } catch (e) {}
+const windows = document.getElementById("windows");
+const $ = id => document.getElementById(id);
+const normalize = s => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+const testing = () => TEST_MODE;
+
+const isLocked = day => !testing() && new Date() < new Date(2026, 11, day);
+
+function renderWindows() {
+  windows.innerHTML = "";
+  for (let day = 1; day <= 24; day++) {
+    const b = document.createElement("button");
+    b.className = "window";
+    const done = completed.includes(day);
+    b.innerHTML = "<span>" + (done ? "✓" : day) + "</span>";
+    if (done) b.classList.add("completed");
+    if (isLocked(day) && !done) { b.classList.add("locked"); b.innerHTML = "<span>🔒</span>"; }
+    b.addEventListener("click", () => openDay(day));
+    windows.appendChild(b);
+  }
+  $("progress").textContent = completed.length + " / 24";
+}
+
+function openDay(day) {
+  currentDay = day;
+  if (isLocked(day) && !completed.includes(day)) {
+    $("day-title").textContent = "DAY " + String(day).padStart(2,"0") + " - LOCKED";
+    $("challenge").textContent = "🔒 Esta ventana se abre el " + day + " de diciembre. ¡Paciencia, hacker!";
+    $("answer").style.display = "none"; $("feedback").textContent = "";
+    $("modal").style.display = "flex";
+    return;
+  }
+  $("day-title").textContent = "DAY " + String(day).padStart(2,"0") + " - " + challenges[day-1].t;
+  $("challenge").textContent = challenges[day-1].q;
+  $("answer").value = ""; $("answer").style.display = "block";
+  $("feedback").textContent = completed.includes(day) ? "✓ Mission completed!" : "";
+  $("modal").style.display = "flex";
+  $("answer").focus();
+}
+
+function checkAnswer() {
+  const ans = normalize($("answer").value);
+  if (!challenges[currentDay-1].a.map(normalize).includes(ans)) {
+    $("feedback").style.color = "#f38ba8";
+    $("feedback").textContent = "✗ Acceso denegado... Inténtalo otra vez";
+    return;
+  }
+  $("feedback").style.color = "#a7c99d";
+  if (!completed.includes(currentDay)) {
+    completed.push(currentDay);
+    try { localStorage.setItem("nixmas-completed", JSON.stringify(completed)); } catch (e) {}
+  }
+  renderWindows();
+  if (currentDay === 24) {
+    $("day-title").textContent = "🎁 Has salvado la Navidad!!";
+    $("challenge").textContent = FINAL_MESSAGE;
+    $("answer").style.display = "none";
+    $("feedback").textContent = "✓ Todas las misiones se han completado";
+  } else {
+    $("feedback").textContent = "✓ Regalo desbloqueado! 🎄";
+  }
+}
+
+function closeModal() { $("modal").style.display = "none"; }
+$("answer").addEventListener("keydown", e => { if (e.key === "Enter") checkAnswer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+for (let i = 0; i < 40; i++) {
+  const f = document.createElement("div");
+  f.className = "flake";
+  f.style.left = Math.random()*100 + "vw";
+  f.style.animationDuration = (6 + Math.random()*8) + "s";
+  f.style.animationDelay = (-Math.random()*12) + "s";
+  f.style.opacity = 0.4 + Math.random()*0.5;
+  document.body.appendChild(f);
+}
+
+// Pequeños paisanitos traviesos (pixel art)
+const PAL = {k:"#1a1020",g:"#7bc043",d:"#4e8a2b",r:"#ff6b6b",w:"#fff5dc",o:"#e08a3a",b:"#6b6b95",y:"#f5c66b",
+             s:"#f2c9a0",c:"#3b6ea5",t:"#b4423f",n:"#4a4a6a",f:"#5b3a1f"};
+function sprite(rows, cls) {
+  let r = "";
+  rows.forEach((row, y) => [...row].forEach((c, x) => {
+    if (c !== ".") r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"${c === "y" ? ' class="spark"' : ""}/>`;
+  }));
+  return `<svg class="${cls}" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${r}</svg>`;
+}
+const VILLAIN = [
+  "....kkkk....",
+  ".kcccccccck.",
+  "kkcccccccckk",
+  ".kssssssssk.",
+  ".kskssssksk.",
+  ".krssssssrk.",
+  ".ksskwwkssk.",
+  "..kksssskk..",
+  ".kttttttttk.",
+  "skttttttttks",
+  ".kttttttttk.",
+  "..knnnnnnk..",
+  "..knnkknnk..",
+  "..kffkkffk.."
+];
+const BOMB = [
+  "....y...",
+  "....b...",
+  "..bbbb..",
+  ".bbbbbb.",
+  ".bwbbbb.",
+  ".bbbbbb.",
+  "..bbbb.."
+];
+document.querySelectorAll(".villain").forEach(el => {
+  el.innerHTML = sprite(VILLAIN, "v") + sprite(BOMB, "bomb");
+});
+
+renderWindows();
+</script>
+</body>
+</html>
